@@ -9,6 +9,7 @@ wacrm shows for each.
 
 ## What Save Configuration does
 
+
 | Step (shown in the error details) | Meta call | Proves |
 | --- | --- | --- |
 | *(before any Meta call)* | — | Phone Number ID and WABA ID are digit strings |
