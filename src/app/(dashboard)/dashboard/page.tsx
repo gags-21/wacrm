@@ -42,6 +42,15 @@ export default function DashboardPage() {
   )
 }
 
+function formatError(err: unknown): string {
+  if (err && typeof err === 'object') {
+    const e = err as { message?: string; code?: string; details?: string; hint?: string }
+    const parts = [e.code, e.message, e.details, e.hint].filter(Boolean)
+    if (parts.length > 0) return parts.join(' — ')
+  }
+  return String(err)
+}
+
 function DashboardPageInner() {
   const t = useTranslations('Dashboard.overview')
   const router = useRouter()
@@ -68,7 +77,7 @@ function DashboardPageInner() {
       })
       .catch((err) => {
         if (request !== requestRef.current) return
-        console.error('[dashboard] overview failed:', err)
+        console.error('[dashboard] overview failed:', formatError(err))
         setFailed(true)
       })
   }, [])
@@ -80,7 +89,7 @@ function DashboardPageInner() {
   useEffect(() => {
     loadActivity(createClient(), 50)
       .then(setActivity)
-      .catch((err) => console.error('[dashboard] activity failed:', err))
+      .catch((err) => console.error('[dashboard] activity failed:', formatError(err)))
       .finally(() => setActivityLoading(false))
   }, [])
 
